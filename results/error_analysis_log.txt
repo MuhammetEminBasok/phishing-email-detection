@@ -1,0 +1,41 @@
+﻿                                set  count
+  misclassified by all three models     33
+     only Logistic Regression wrong      4
+             only Shallow MLP wrong      0
+                only Deep MLP wrong      1
+          both MLPs wrong, LR right      3
+   LR wrong + exactly one MLP wrong      2
+misclassified by at least one model     43
+               model          group    n  median_words
+ Logistic Regression        correct 2226         160.0
+ Logistic Regression false positive   24          52.5
+ Logistic Regression false negative   15         213.0
+Shallow MLP (128-64)        correct 2228         160.0
+Shallow MLP (128-64) false positive   25          53.0
+Shallow MLP (128-64) false negative   12         302.5
+Deep MLP (128-64-32)        correct 2227         160.0
+Deep MLP (128-64-32) false positive   25          67.0
+Deep MLP (128-64-32) false negative   13         259.0
+                          statistic      value
+            max cosine(test, train)   0.911100
+     median of per-email max cosine   0.352255
+test emails with max cosine >= 0.90   4.000000
+test emails with max cosine >= 0.80 155.000000
+                               bucket sim_range   n  phishing_share                model  accuracy  recall_phishing  precision_phishing  f1_phishing  FP  FN
+    low similarity (most novel third) 0.00-0.26 755           0.328  Logistic Regression    0.9576           0.9516              0.9219       0.9365  20  12
+    low similarity (most novel third) 0.00-0.26 755           0.328 Shallow MLP (128-64)    0.9629           0.9677              0.9231       0.9449  20   8
+    low similarity (most novel third) 0.00-0.26 755           0.328 Deep MLP (128-64-32)    0.9616           0.9637              0.9228       0.9428  20   9
+                    medium similarity 0.26-0.50 755           0.301  Logistic Regression    0.9907           0.9868              0.9825       0.9846   4   3
+                    medium similarity 0.26-0.50 755           0.301 Shallow MLP (128-64)    0.9881           0.9824              0.9781       0.9802   5   4
+                    medium similarity 0.26-0.50 755           0.301 Deep MLP (128-64-32)    0.9881           0.9824              0.9781       0.9802   5   4
+high similarity (most familiar third) 0.50-0.91 755           0.348  Logistic Regression    1.0000           1.0000              1.0000       1.0000   0   0
+high similarity (most familiar third) 0.50-0.91 755           0.348 Shallow MLP (128-64)    1.0000           1.0000              1.0000       1.0000   0   0
+high similarity (most familiar third) 0.50-0.91 755           0.348 Deep MLP (128-64-32)    1.0000           1.0000              1.0000       1.0000   0   0
+model                 error_type    
+Deep MLP (128-64-32)  false_negative    13
+                      false_positive    25
+Logistic Regression   false_negative    15
+                      false_positive    24
+Shallow MLP (128-64)  false_negative    12
+                      false_positive    25
+dtype: int64

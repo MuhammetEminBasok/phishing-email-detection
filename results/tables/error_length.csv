@@ -1,0 +1,10 @@
+model,group,n,median_words
+Logistic Regression,correct,2226,160.0
+Logistic Regression,false positive,24,52.5
+Logistic Regression,false negative,15,213.0
+Shallow MLP (128-64),correct,2228,160.0
+Shallow MLP (128-64),false positive,25,53.0
+Shallow MLP (128-64),false negative,12,302.5
+Deep MLP (128-64-32),correct,2227,160.0
+Deep MLP (128-64-32),false positive,25,67.0
+Deep MLP (128-64-32),false negative,13,259.0

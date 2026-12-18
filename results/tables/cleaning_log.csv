@@ -1,0 +1,9 @@
+step,removed,remaining
+missing text / label,16,18634
+"malformed / extreme length (> 100,000 chars)",6,18628
+empty / near-empty text (< 5 chars),5,18623
+"placeholder text ""empty"" (no email body)",533,18090
+exact duplicates with conflicting labels (all copies),0,18090
+exact duplicates (keep first copy),585,17505
+near-duplicate groups with conflicting labels (cos >= 0.9),0,17505
+"near duplicates (cos >= 0.9, keep one per group)",2405,15100

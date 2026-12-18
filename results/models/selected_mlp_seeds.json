@@ -1,0 +1,12 @@
+{
+  "Shallow MLP (128-64)": {
+    "seed": 2024,
+    "val_loss": 0.05816803500056267,
+    "learning_rate": 0.0001
+  },
+  "Deep MLP (128-64-32)": {
+    "seed": 42,
+    "val_loss": 0.06133885681629181,
+    "learning_rate": 0.0001
+  }
+}

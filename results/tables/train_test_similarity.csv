@@ -1,0 +1,5 @@
+statistic,value
+"max cosine(test, train)",0.911099910736084
+median of per-email max cosine,0.3522547781467438
+test emails with max cosine >= 0.90,4.0
+test emails with max cosine >= 0.80,155.0

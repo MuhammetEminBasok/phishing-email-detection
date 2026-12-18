@@ -1,0 +1,141 @@
+﻿
+===== data_prep =====
+near-duplicate pairs found per view: {'A: unigrams, min_df=1': 2500, 'B: modelling TF-IDF settings': 10554}
+near-duplicate groups with >1 email: 1073, largest group: 131
+                                                      step  removed  remaining
+                                      missing text / label       16      18634
+              malformed / extreme length (> 100,000 chars)        6      18628
+                       empty / near-empty text (< 5 chars)        5      18623
+                  placeholder text "empty" (no email body)      533      18090
+     exact duplicates with conflicting labels (all copies)        0      18090
+                        exact duplicates (keep first copy)      585      17505
+near-duplicate groups with conflicting labels (cos >= 0.9)        0      17505
+          near duplicates (cos >= 0.9, keep one per group)     2405      15100
+label   safe  phishing  total  phishing_%
+split                                    
+train   7125      3445  10570       32.59
+val     1527       738   2265       32.58
+test    1527       738   2265       32.58
+all    10179      4921  15100       32.59
+[data_prep finished in 35.3s]
+
+===== train =====
+{'train': (10570, 20000), 'val': (2265, 20000), 'test': (2265, 20000)}
+       C  val_log_loss  val_pr_auc  val_f1_phishing  train_time_s
+    0.01      0.606158    0.972468         0.932192      0.167673
+    0.10      0.354831    0.982158         0.943347      0.151494
+    1.00      0.150683    0.991959         0.958611      0.230138
+   10.00      0.073623    0.995471         0.969003      0.417364
+  100.00      0.053504    0.995987         0.974394      0.704754
+ 1000.00      0.052812    0.995938         0.975051      0.857040
+10000.00      0.059044    0.995753         0.975741      0.866071
+{'model': 'Shallow MLP (128-64)', 'learning_rate': 0.001, 'epochs_run': 5, 'best_epoch': 2, 'best_val_loss': 0.0657639354467392, 'val_pr_auc_at_best': 0.9924468398094177, 'train_time_s': 17.43205129999842}
+{'model': 'Shallow MLP (128-64)', 'learning_rate': 0.0003, 'epochs_run': 8, 'best_epoch': 5, 'best_val_loss': 0.06045559048652649, 'val_pr_auc_at_best': 0.991481602191925, 'train_time_s': 27.39671989999988}
+{'model': 'Shallow MLP (128-64)', 'learning_rate': 0.0001, 'epochs_run': 13, 'best_epoch': 10, 'best_val_loss': 0.05938999727368355, 'val_pr_auc_at_best': 0.9947424530982971, 'train_time_s': 43.8456159999987}
+{'model': 'Deep MLP (128-64-32)', 'learning_rate': 0.001, 'epochs_run': 4, 'best_epoch': 1, 'best_val_loss': 0.06440754979848862, 'val_pr_auc_at_best': 0.9893368482589722, 'train_time_s': 14.485983400001714}
+{'model': 'Deep MLP (128-64-32)', 'learning_rate': 0.0003, 'epochs_run': 5, 'best_epoch': 2, 'best_val_loss': 0.06167750805616379, 'val_pr_auc_at_best': 0.9931459426879883, 'train_time_s': 17.781071699999302}
+{'model': 'Deep MLP (128-64-32)', 'learning_rate': 0.0001, 'epochs_run': 9, 'best_epoch': 6, 'best_val_loss': 0.06133885681629181, 'val_pr_auc_at_best': 0.9935758113861084, 'train_time_s': 30.21199340000021}
+chosen learning rates: {'Shallow MLP (128-64)': 0.0001, 'Deep MLP (128-64-32)': 0.0001}
+Shallow MLP (128-64) | seed 42: 13 epochs, best=10, val_loss=0.0594, 42.0s
+Shallow MLP (128-64) | seed 7: 14 epochs, best=11, val_loss=0.0593, 44.1s
+Shallow MLP (128-64) | seed 123: 14 epochs, best=11, val_loss=0.0591, 45.3s
+Shallow MLP (128-64) | seed 2024: 15 epochs, best=12, val_loss=0.0582, 48.5s
+Shallow MLP (128-64) | seed 31337: 13 epochs, best=10, val_loss=0.0604, 41.7s
+Deep MLP (128-64-32) | seed 42: 9 epochs, best=6, val_loss=0.0613, 29.4s
+Deep MLP (128-64-32) | seed 7: 8 epochs, best=5, val_loss=0.0646, 26.4s
+Deep MLP (128-64-32) | seed 123: 10 epochs, best=7, val_loss=0.0616, 32.5s
+Deep MLP (128-64-32) | seed 2024: 9 epochs, best=6, val_loss=0.0634, 29.4s
+Deep MLP (128-64-32) | seed 31337: 10 epochs, best=7, val_loss=0.0622, 32.5s
+               model  seed  train_time_s  epochs_run  best_epoch  val_loss  trainable_params                                            hyperparams
+ Logistic Regression    42      0.743816         NaN         NaN  0.053504             20001                                                C=100.0
+Shallow MLP (128-64)    42     41.992463        13.0        10.0  0.059390           2568449     hidden=[128, 64], dropout=0.3, lr=0.0001, batch=64
+Shallow MLP (128-64)     7     44.147445        14.0        11.0  0.059326           2568449     hidden=[128, 64], dropout=0.3, lr=0.0001, batch=64
+Shallow MLP (128-64)   123     45.262126        14.0        11.0  0.059140           2568449     hidden=[128, 64], dropout=0.3, lr=0.0001, batch=64
+Shallow MLP (128-64)  2024     48.507518        15.0        12.0  0.058168           2568449     hidden=[128, 64], dropout=0.3, lr=0.0001, batch=64
+Shallow MLP (128-64) 31337     41.728637        13.0        10.0  0.060418           2568449     hidden=[128, 64], dropout=0.3, lr=0.0001, batch=64
+Deep MLP (128-64-32)    42     29.430763         9.0         6.0  0.061339           2570497 hidden=[128, 64, 32], dropout=0.3, lr=0.0001, batch=64
+Deep MLP (128-64-32)     7     26.408587         8.0         5.0  0.064556           2570497 hidden=[128, 64, 32], dropout=0.3, lr=0.0001, batch=64
+Deep MLP (128-64-32)   123     32.493567        10.0         7.0  0.061594           2570497 hidden=[128, 64, 32], dropout=0.3, lr=0.0001, batch=64
+Deep MLP (128-64-32)  2024     29.434479         9.0         6.0  0.063403           2570497 hidden=[128, 64, 32], dropout=0.3, lr=0.0001, batch=64
+Deep MLP (128-64-32) 31337     32.474080        10.0         7.0  0.062209           2570497 hidden=[128, 64, 32], dropout=0.3, lr=0.0001, batch=64
+[train finished in 540.8s]
+
+===== evaluate =====
+split                model  n_runs        accuracy precision_phishing recall_phishing     f1_phishing     recall_safe        macro_f1         roc_auc          pr_auc               FP               FN
+  val  Logistic Regression       1          0.9832             0.9692          0.9797          0.9744          0.9849          0.9810          0.9980          0.9960          23.0000          15.0000
+  val Shallow MLP (128-64)       5 0.9825 ± 0.0005    0.9709 ± 0.0013          0.9756 0.9732 ± 0.0007 0.9859 ± 0.0007 0.9801 ± 0.0005 0.9969 ± 0.0001 0.9950 ± 0.0002 21.6000 ± 1.0198          18.0000
+  val Deep MLP (128-64-32)       5 0.9822 ± 0.0014    0.9691 ± 0.0048 0.9764 ± 0.0020 0.9727 ± 0.0020 0.9849 ± 0.0025 0.9797 ± 0.0015 0.9964 ± 0.0004 0.9938 ± 0.0015 23.0000 ± 3.7417 17.4000 ± 1.4967
+ test  Logistic Regression       1          0.9828             0.9679          0.9797          0.9737          0.9843          0.9805          0.9980          0.9956          24.0000          15.0000
+ test Shallow MLP (128-64)       5 0.9835 ± 0.0002    0.9664 ± 0.0005 0.9835 ± 0.0005 0.9749 ± 0.0003 0.9835 ± 0.0003 0.9813 ± 0.0002 0.9982 ± 0.0001 0.9960 ± 0.0002 25.2000 ± 0.4000 12.2000 ± 0.4000
+ test Deep MLP (128-64-32)       5 0.9830 ± 0.0005    0.9642 ± 0.0032 0.9843 ± 0.0032 0.9741 ± 0.0007 0.9823 ± 0.0017 0.9807 ± 0.0005 0.9976 ± 0.0002 0.9937 ± 0.0014 27.0000 ± 2.6077 11.6000 ± 2.3324
+               model                              run  accuracy  precision_phishing  recall_phishing  f1_phishing  recall_safe  macro_f1  roc_auc  pr_auc  TP  FP  FN   TN
+ Logistic Regression              Logistic Regression    0.9828              0.9679           0.9797       0.9737       0.9843    0.9805   0.9980  0.9956 723  24  15 1503
+Shallow MLP (128-64) Shallow MLP (128-64) | seed 2024    0.9837              0.9667           0.9837       0.9752       0.9836    0.9815   0.9983  0.9963 726  25  12 1502
+Deep MLP (128-64-32)   Deep MLP (128-64-32) | seed 42    0.9832              0.9667           0.9824       0.9745       0.9836    0.9810   0.9977  0.9944 725  25  13 1502
+                      trainable_params  train_time_s_mean  train_time_s_std  epochs_run_mean  best_epoch_mean
+model                                                                                                        
+Logistic Regression              20001               0.74               NaN              NaN              NaN
+Shallow MLP (128-64)           2568449              44.33              2.77             13.8             10.8
+Deep MLP (128-64-32)           2570497              30.05              2.54              9.2              6.2
+                                  comparison  only_A_correct  only_B_correct  mcnemar_exact_p          delta_f1_phishing      delta_recall_phishing   delta_precision_phishing               delta_pr_auc
+ Shallow MLP (128-64) vs Logistic Regression               3               5         0.726562 +0.0015 [-0.0020, +0.0054] +0.0041 [-0.0014, +0.0107] -0.0011 [-0.0053, +0.0028] +0.0007 [-0.0004, +0.0017]
+ Deep MLP (128-64-32) vs Logistic Regression               4               5         1.000000 +0.0008 [-0.0031, +0.0049] +0.0027 [-0.0026, +0.0083] -0.0012 [-0.0070, +0.0043] -0.0013 [-0.0047, +0.0010]
+Deep MLP (128-64-32) vs Shallow MLP (128-64)               2               1         1.000000 -0.0007 [-0.0029, +0.0013] -0.0014 [-0.0042, +0.0000] -0.0000 [-0.0039, +0.0038] -0.0019 [-0.0046, -0.0003]
+               model                rule  threshold  test_precision  test_recall  test_f1  test_FP  test_FN
+ Logistic Regression         default 0.5     0.5000          0.9679       0.9797   0.9737       24       15
+ Logistic Regression       max F1 on val     0.5061          0.9679       0.9797   0.9737       24       15
+ Logistic Regression recall>=0.98 on val     0.4333          0.9641       0.9824   0.9732       27       13
+ Logistic Regression recall>=0.99 on val     0.2298          0.9373       0.9932   0.9645       49        5
+Shallow MLP (128-64)         default 0.5     0.5000          0.9667       0.9837   0.9752       25       12
+Shallow MLP (128-64)       max F1 on val     0.6042          0.9679       0.9810   0.9744       24       14
+Shallow MLP (128-64) recall>=0.98 on val     0.3997          0.9604       0.9851   0.9726       30       11
+Shallow MLP (128-64) recall>=0.99 on val     0.1989          0.9483       0.9946   0.9709       40        4
+Deep MLP (128-64-32)         default 0.5     0.5000          0.9667       0.9824   0.9745       25       13
+Deep MLP (128-64-32)       max F1 on val     0.6308          0.9679       0.9797   0.9737       24       15
+Deep MLP (128-64-32) recall>=0.98 on val     0.3497          0.9605       0.9892   0.9746       30        8
+Deep MLP (128-64-32) recall>=0.99 on val     0.1689          0.9435       0.9959   0.9690       44        3
+[evaluate finished in 154.9s]
+
+===== error_analysis =====
+                                set  count
+  misclassified by all three models     33
+     only Logistic Regression wrong      4
+             only Shallow MLP wrong      0
+                only Deep MLP wrong      1
+          both MLPs wrong, LR right      3
+   LR wrong + exactly one MLP wrong      2
+misclassified by at least one model     43
+               model          group    n  median_words
+ Logistic Regression        correct 2226         160.0
+ Logistic Regression false positive   24          52.5
+ Logistic Regression false negative   15         213.0
+Shallow MLP (128-64)        correct 2228         160.0
+Shallow MLP (128-64) false positive   25          53.0
+Shallow MLP (128-64) false negative   12         302.5
+Deep MLP (128-64-32)        correct 2227         160.0
+Deep MLP (128-64-32) false positive   25          67.0
+Deep MLP (128-64-32) false negative   13         259.0
+                          statistic      value
+            max cosine(test, train)   0.911100
+     median of per-email max cosine   0.352255
+test emails with max cosine >= 0.90   4.000000
+test emails with max cosine >= 0.80 155.000000
+                               bucket sim_range   n  phishing_share                model  accuracy  recall_phishing  precision_phishing  f1_phishing  FP  FN
+    low similarity (most novel third) 0.00-0.26 755           0.328  Logistic Regression    0.9576           0.9516              0.9219       0.9365  20  12
+    low similarity (most novel third) 0.00-0.26 755           0.328 Shallow MLP (128-64)    0.9629           0.9677              0.9231       0.9449  20   8
+    low similarity (most novel third) 0.00-0.26 755           0.328 Deep MLP (128-64-32)    0.9616           0.9637              0.9228       0.9428  20   9
+                    medium similarity 0.26-0.50 755           0.301  Logistic Regression    0.9907           0.9868              0.9825       0.9846   4   3
+                    medium similarity 0.26-0.50 755           0.301 Shallow MLP (128-64)    0.9881           0.9824              0.9781       0.9802   5   4
+                    medium similarity 0.26-0.50 755           0.301 Deep MLP (128-64-32)    0.9881           0.9824              0.9781       0.9802   5   4
+high similarity (most familiar third) 0.50-0.91 755           0.348  Logistic Regression    1.0000           1.0000              1.0000       1.0000   0   0
+high similarity (most familiar third) 0.50-0.91 755           0.348 Shallow MLP (128-64)    1.0000           1.0000              1.0000       1.0000   0   0
+high similarity (most familiar third) 0.50-0.91 755           0.348 Deep MLP (128-64-32)    1.0000           1.0000              1.0000       1.0000   0   0
+model                 error_type    
+Deep MLP (128-64-32)  false_negative    13
+                      false_positive    25
+Logistic Regression   false_negative    15
+                      false_positive    24
+Shallow MLP (128-64)  false_negative    12
+                      false_positive    25
+dtype: int64
+[error_analysis finished in 8.9s]

@@ -1,0 +1,4 @@
+model,trainable_params,train_time_s_mean,train_time_s_std,epochs_run_mean,best_epoch_mean
+Logistic Regression,20001,0.74,,,
+Shallow MLP (128-64),2568449,44.33,2.77,13.8,10.8
+Deep MLP (128-64-32),2570497,30.05,2.54,9.2,6.2

@@ -1,0 +1,8 @@
+set,count
+misclassified by all three models,33
+only Logistic Regression wrong,4
+only Shallow MLP wrong,0
+only Deep MLP wrong,1
+"both MLPs wrong, LR right",3
+LR wrong + exactly one MLP wrong,2
+misclassified by at least one model,43

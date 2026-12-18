@@ -1,0 +1,9 @@
+statistic,value
+rows,18650
+missing text,16
+missing label,0
+safe emails,11322
+phishing emails,7328
+exact duplicate texts (raw),1112
+median length (chars),880
+max length (chars),17036692
